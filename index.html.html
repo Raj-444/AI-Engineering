@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course 2 — AI Professional Engineering</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Fraunces:wght@400;700;900&display=swap');
+:root{
+  --bg:#020f08;--card:#04150a;--border:#0a2014;
+  --green:#00e676;--teal:#00bfa5;--lime:#b5ff6d;--aqua:#64ffda;
+  --text:#d0f0dc;--muted:#3d7a52;--dim:#0d2518;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.7}
+
+.hero{padding:48px 20px 32px;text-align:center;border-bottom:1px solid var(--dim);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(ellipse,rgba(0,230,118,.07) 0%,transparent 70%);pointer-events:none}
+.course-tag{display:inline-block;background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.25);padding:4px 16px;border-radius:4px;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(1.6rem,5vw,2.8rem);font-weight:900;line-height:1.1;color:#fff}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{color:var(--muted);margin-top:10px;font-size:11px;letter-spacing:1px}
+.meta-row{display:flex;justify-content:center;gap:28px;margin-top:24px;flex-wrap:wrap}
+.meta-item{text-align:center}
+.meta-num{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--green)}
+.meta-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(2,15,8,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--dim);padding:10px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.sticky-nav::-webkit-scrollbar{display:none}
+.nav-inner{display:inline-flex;gap:5px;align-items:center}
+.nav-pill{display:inline-block;padding:4px 9px;border-radius:4px;font-size:10px;font-weight:600;cursor:pointer;border:1px solid var(--dim);color:var(--muted);text-decoration:none;transition:all .15s}
+.nav-pill:hover{background:var(--green);border-color:var(--green);color:#000}
+.nav-pill.s2{border-color:rgba(0,191,165,.3);color:var(--teal)}
+.nav-pill.s2:hover{background:var(--teal);color:#000}
+.nav-sep{color:var(--dim);font-size:18px;line-height:1}
+
+.container{max-width:880px;margin:0 auto;padding:0 16px 80px}
+.part-divider{margin:44px 0 22px;display:flex;align-items:center;gap:14px}
+.part-line{flex:1;height:1px;background:var(--dim)}
+.part-label{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;white-space:nowrap}
+.part-label.s1{color:var(--green)}
+.part-label.s2{color:var(--teal)}
+
+.class-card{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;transition:border-color .2s}
+.class-card:hover{border-color:rgba(0,230,118,.15)}
+.class-card.sem2:hover{border-color:rgba(0,191,165,.15)}
+
+.class-header{display:flex;align-items:flex-start;gap:12px;padding:15px 18px;cursor:pointer;background:var(--card);user-select:none}
+.class-num{color:#000;font-family:'Fraunces',serif;font-weight:900;font-size:10px;padding:3px 9px;border-radius:4px;white-space:nowrap;margin-top:2px;letter-spacing:1px;flex-shrink:0}
+.class-num.s1{background:var(--green)}
+.class-num.s2{background:var(--teal)}
+.class-info{flex:1;min-width:0}
+.class-title{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:5px}
+.class-topics{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.topic-tag{background:var(--dim);color:var(--muted);padding:2px 7px;border-radius:3px;font-size:9px}
+.toggle-icon{color:var(--muted);font-size:14px;transition:transform .2s;margin-top:3px;flex-shrink:0}
+.class-card.open .toggle-icon{transform:rotate(180deg)}
+.class-body{display:none;border-top:1px solid var(--border)}
+.class-card.open .class-body{display:block}
+
+/* AI FIRST */
+.ai-first{margin:16px 18px 0;padding:14px 16px;border-radius:8px;background:rgba(100,255,218,.05);border:1px solid rgba(100,255,218,.2);position:relative}
+.ai-first::before{content:'🤖 AI দিয়ে শেখার উপায়';position:absolute;top:-10px;left:12px;background:var(--card);color:var(--aqua);font-size:9px;font-weight:700;letter-spacing:2px;padding:0 6px}
+.ai-first-grid{display:grid;gap:6px;margin-top:4px}
+.ai-step{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(100,255,218,.08)}
+.ai-step-icon{font-size:14px;flex-shrink:0}
+.ai-step-text{font-size:11px;color:var(--text);line-height:1.5}
+.ai-step-text strong{color:var(--aqua)}
+.ai-prompt{display:block;margin-top:5px;background:rgba(0,0,0,.4);border:1px solid rgba(100,255,218,.12);border-radius:4px;padding:6px 10px;font-size:10px;color:#80ffe8;font-style:italic;line-height:1.6}
+
+.topic-section{padding:14px 18px;border-bottom:1px solid var(--border)}
+.topic-section:last-child{border-bottom:none}
+.topic-name{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.topic-name.teal{color:var(--teal)}
+.topic-name::after{content:'';flex:1;height:1px;background:var(--dim)}
+
+.resource-grid{display:grid;gap:5px}
+.resource-item{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:7px 10px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:5px;text-decoration:none;transition:all .15s}
+.resource-item:hover{background:rgba(0,230,118,.04);border-color:rgba(0,230,118,.2)}
+.r-icon{font-size:13px;text-align:center}
+.r-title{color:var(--text);font-size:11px;font-weight:600;display:block}
+.r-sub{color:var(--muted);font-size:10px}
+.r-badge{font-size:9px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-weight:700}
+.badge-yt{background:rgba(255,0,0,.12);color:#ff5555;border:1px solid rgba(255,0,0,.2)}
+.badge-free{background:rgba(0,200,100,.08);color:#00c864;border:1px solid rgba(0,200,100,.2)}
+.badge-tool{background:rgba(0,191,165,.08);color:var(--teal);border:1px solid rgba(0,191,165,.2)}
+.badge-read{background:rgba(100,150,255,.08);color:#88aaff;border:1px solid rgba(100,150,255,.2)}
+
+.project-box{margin:14px 18px 18px;padding:14px 16px;border-radius:7px;background:rgba(181,255,109,.04);border:1px solid rgba(181,255,109,.15)}
+.project-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:8px}
+.project-title{font-family:'Fraunces',serif;font-size:.92rem;font-weight:700;color:#fff;margin-bottom:4px}
+.project-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.project-steps{display:flex;flex-direction:column;gap:4px}
+.step{font-size:10px;color:var(--text);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.step-num{background:var(--lime);color:#000;font-weight:700;padding:1px 5px;border-radius:2px;font-size:9px;margin-top:2px;flex-shrink:0}
+
+.tip-box{margin:0 18px 16px;padding:10px 14px;border-radius:5px;background:rgba(0,230,118,.05);border-left:3px solid var(--green);font-size:11px;color:#aaffcc;line-height:1.6}
+.tip-box strong{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="course-tag">🟢 COURSE 2 — পরে করো</div>
+  <h1>AI Professional <em>Engineering</em><br>Semester 1 + 2</h1>
+  <p>প্রতিটি class → AI দিয়ে দ্রুত শেখো → free video → project</p>
+  <div class="meta-row">
+    <div class="meta-item"><div class="meta-num">24</div><div class="meta-label">Classes</div></div>
+    <div class="meta-item"><div class="meta-num">2</div><div class="meta-label">Semesters</div></div>
+    <div class="meta-item"><div class="meta-num">৳0</div><div class="meta-label">Cost</div></div>
+    <div class="meta-item"><div class="meta-num">8+</div><div class="meta-label">Projects</div></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <span style="color:var(--green);font-size:9px;letter-spacing:1px">SEM1▸</span>
+    <a href="#c1" class="nav-pill">1</a><a href="#c2" class="nav-pill">2</a><a href="#c3" class="nav-pill">3</a><a href="#c4" class="nav-pill">4</a><a href="#c5" class="nav-pill">5</a><a href="#c6" class="nav-pill">6</a><a href="#c7" class="nav-pill">7</a><a href="#c8" class="nav-pill">8</a><a href="#c9" class="nav-pill">9</a><a href="#c10" class="nav-pill">10</a><a href="#c11" class="nav-pill">11</a><a href="#c12" class="nav-pill">12</a>
+    <span class="nav-sep">|</span>
+    <span style="color:var(--teal);font-size:9px;letter-spacing:1px">SEM2▸</span>
+    <a href="#c13" class="nav-pill s2">13</a><a href="#c14" class="nav-pill s2">14</a><a href="#c15" class="nav-pill s2">15</a><a href="#c16" class="nav-pill s2">16</a><a href="#c17" class="nav-pill s2">17</a><a href="#c18" class="nav-pill s2">18</a><a href="#c19" class="nav-pill s2">19</a><a href="#c20" class="nav-pill s2">20</a><a href="#c21" class="nav-pill s2">21</a><a href="#c22" class="nav-pill s2">22</a><a href="#c23" class="nav-pill s2">23</a><a href="#c24" class="nav-pill s2">24</a>
+  </div>
+</nav>
+
+<div class="container">
+<div class="part-divider"><div class="part-line"></div><div class="part-label s1">◆ SEMESTER 1 — Class 1 to 12</div><div class="part-line"></div></div>
+
+<!-- C1 -->
+<div class="class-card open" id="c1">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 1</span>
+    <div class="class-info">
+      <div class="class-title">Professional AI Engineering Overview</div>
+      <div class="class-topics"><span class="topic-tag">AI Fundamentals</span><span class="topic-tag">Agentic AI Intro</span><span class="topic-tag">Generative AI</span><span class="topic-tag">Business Use Cases</span><span class="topic-tag">Career Scope</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>AI Engineering সব concept এক জায়গায় বোঝো:</strong><span class="ai-prompt">"AI Engineering, Generative AI, Agentic AI, LLM — এই সব concept এর মধ্যে পার্থক্য কী? Real examples দিয়ে বাংলায় বুঝিয়ে দাও, এবং 2024-2025 এ AI Engineer হিসেবে career কেমন?"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🗺</span><div class="ai-step-text"><strong>Roadmap AI দিয়ে customize করো:</strong><span class="ai-prompt">"আমি Course 1 (Software Engineering) শেষ করেছি, এখন AI Engineering শিখব — আমার জন্য কোন order এ কী শিখব সেটা priority অনুযায়ী বলো"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">AI Engineering — Core Concepts</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=ad79nYk2keg" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">What is AI Engineering?</span><span class="r-sub">IBM Technology — clear 10 min overview</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=2IK3DFHRFfw" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Generative AI Explained</span><span class="r-sub">Fireship — quick and crystal clear</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.deeplearning.ai/short-courses/ai-python-for-beginners/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">AI Python for Beginners — Andrew Ng</span><span class="r-sub">DeepLearning.AI — সম্পূর্ণ ফ্রি, best start</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://roadmap.sh/ai-engineer" class="resource-item" target="_blank"><span class="r-icon">🗺</span><div class="r-info"><span class="r-title">AI Engineer Roadmap</span><span class="r-sub">roadmap.sh — visual complete path</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Task — Class 1</div>
+      <div class="project-title">AI Use Case Research</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI কে বলো: <em>"Bangladesh এ কোন কোন industry তে AI apply করা যায়? ৫টা specific use case দাও যেটা আমি বানাতে পারব"</em></div>
+        <div class="step"><span class="step-num">2</span>তুমি কোন area তে AI বানাতে চাও সেটা decide করো</div>
+        <div class="step"><span class="step-num">3</span>সেই area তে ৩টা project idea note করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C2 -->
+<div class="class-card" id="c2">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 2</span>
+    <div class="class-info">
+      <div class="class-title">Local AI Development Environment Setup</div>
+      <div class="class-topics"><span class="topic-tag">CPU vs GPU</span><span class="topic-tag">Python & venv</span><span class="topic-tag">Docker Basics</span><span class="topic-tag">Ollama</span><span class="topic-tag">LM Studio</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🦙</span><div class="ai-step-text"><strong>Ollama setup করতে AI কে বলো:</strong><span class="ai-prompt">"Ollama দিয়ে local LLM setup করার step-by-step guide দাও Windows এর জন্য — install থেকে শুরু করে Python দিয়ে call করা পর্যন্ত"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🐍</span><div class="ai-step-text"><strong>venv confusion হলে:</strong><span class="ai-prompt">"Python virtual environment কী এবং কেন দরকার? AI project এর জন্য venv বানানোর command গুলো দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>Quick shortcut:</strong> Groq (free cloud) দিয়ে শুরু করো, GPU না থাকলেও চলবে — <a href="https://console.groq.com" style="color:var(--aqua)">console.groq.com</a></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Local LLM Tools — সম্পূর্ণ ফ্রি</div>
+      <div class="resource-grid">
+        <a href="https://ollama.com" class="resource-item" target="_blank"><span class="r-icon">🦙</span><div class="r-info"><span class="r-title">Ollama — Run LLMs Locally</span><span class="r-sub">Llama 3, Mistral, Gemma — free local AI</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=iEKJFUkL7G0" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Ollama Setup Complete Tutorial</span><span class="r-sub">install + first model run + Python call</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://lmstudio.ai" class="resource-item" target="_blank"><span class="r-icon">🖥</span><div class="r-info"><span class="r-title">LM Studio — Free GUI for Local LLMs</span><span class="r-sub">ChatGPT এর মতো interface, সম্পূর্ণ free</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://console.groq.com" class="resource-item" target="_blank"><span class="r-icon">⚡</span><div class="r-info"><span class="r-title">Groq — Free Cloud LLM (Super Fast)</span><span class="r-sub">GPU না থাকলে এটা use করো — free tier বড়</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Python venv Setup</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=KxvKCSwlUv8" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Python Virtual Environments</span><span class="r-sub">Corey Schafer — venv, pip, requirements.txt</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 2</div>
+      <div class="project-title">Local AI Hello World</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>Ollama install → <code>ollama pull llama3.2</code> → terminal এ chat করো</div>
+        <div class="step"><span class="step-num">2</span>Python venv বানাও: <code>python -m venv ai-env</code></div>
+        <div class="step"><span class="step-num">3</span>Groq API key নাও (console.groq.com)</div>
+        <div class="step"><span class="step-num">4</span>AI কে বলো: <em>"Groq Python SDK দিয়ে simple chat script লেখো"</em> → run করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C3 -->
+<div class="class-card" id="c3">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 3</span>
+    <div class="class-info">
+      <div class="class-title">Local LLMs & Inference Optimization</div>
+      <div class="class-topics"><span class="topic-tag">Quantization</span><span class="topic-tag">Latency Optimization</span><span class="topic-tag">Memory Management</span><span class="topic-tag">Performance Tuning</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>Quantization বুঝতে AI কে বলো:</strong><span class="ai-prompt">"LLM quantization কী? 4-bit vs 8-bit এর মধ্যে পার্থক্য কী? আমার 8GB RAM PC তে কোন model ভালো চলবে?"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>Speed test code AI দিয়ে লেখো:</strong><span class="ai-prompt">"Python দিয়ে একটা script লেখো যেটা Ollama আর Groq দুটোতেই same question পাঠাবে এবং response time measure করবে"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">LLM Performance Concepts</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=ZKdMbQq5T30" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">LLM Quantization Explained</span><span class="r-sub">4-bit, 8-bit — visual explanation</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=fyqiXWbwPEE" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Running LLMs Locally — Complete Guide</span><span class="r-sub">Matthew Berman — Ollama, tricks</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 3</div>
+      <div class="project-title">Ollama vs Groq Speed Benchmark</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে benchmark script বানাও</div>
+        <div class="step"><span class="step-num">2</span>৫টা different question দুটো platform এ পাঠাও</div>
+        <div class="step"><span class="step-num">3</span>Response time + quality compare করো</div>
+        <div class="step"><span class="step-num">4</span>Result GitHub এ push করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C4 -->
+<div class="class-card" id="c4">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 4</span>
+    <div class="class-info">
+      <div class="class-title">Prompt Engineering for Production</div>
+      <div class="class-topics"><span class="topic-tag">System Prompt Design</span><span class="topic-tag">Guardrails & Safety</span><span class="topic-tag">Tool Calling</span><span class="topic-tag">Prompt Versioning</span><span class="topic-tag">Production Patterns</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>Best System Prompt AI দিয়ে design করো:</strong><span class="ai-prompt">"একটা Restaurant customer service AI bot এর জন্য production-ready system prompt লেখো — specific role define করবে, guardrails থাকবে, tone specify করবে, edge cases handle করবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔧</span><div class="ai-step-text"><strong>Tool Calling শিখতে:</strong><span class="ai-prompt">"Groq API এ function/tool calling কীভাবে কাজ করে? Python দিয়ে একটা example দেখাও যেখানে AI একটা weather function call করবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🛡</span><div class="ai-step-text"><strong>Guardrails test করো:</strong><span class="ai-prompt">"আমার এই system prompt এর কোন weakness আছে যেটা দিয়ে user misuse করতে পারবে? [prompt paste করো]"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Prompt Engineering Courses</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Prompt Engineering for Developers</span><span class="r-sub">DeepLearning.AI — BEST course, সম্পূর্ণ ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=dOxUroR57xs" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Advanced Prompt Engineering</span><span class="r-sub">Chain-of-Thought, Few-shot, Tree-of-Thought</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://learnprompting.org" class="resource-item" target="_blank"><span class="r-icon">📖</span><div class="r-info"><span class="r-title">LearnPrompting.org — Free Complete Book</span><span class="r-sub">সব technique — reference হিসেবে রাখো</span></div><span class="r-badge badge-read">Read</span></a>
+        <a href="https://www.youtube.com/watch?v=aqdWSYWC_LI" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Function Calling with LLMs</span><span class="r-sub">AI Jason — tool calling examples</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 4</div>
+      <div class="project-title">Production-Ready Customer Service Bot</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে system prompt design করো (restaurant/shop এর জন্য)</div>
+        <div class="step"><span class="step-num">2</span>Guardrail add করো: offensive questions reject করবে</div>
+        <div class="step"><span class="step-num">3</span>Tool calling: "order_status" function বানাও</div>
+        <div class="step"><span class="step-num">4</span>Streamlit দিয়ে simple UI বানাও (AI দিয়েই code লেখো)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C5 -->
+<div class="class-card" id="c5">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 5</span>
+    <div class="class-info">
+      <div class="class-title">Retrieval-Augmented Generation (RAG)</div>
+      <div class="class-topics"><span class="topic-tag">RAG Architecture</span><span class="topic-tag">Document Processing</span><span class="topic-tag">Chunking Strategy</span><span class="topic-tag">Embeddings</span><span class="topic-tag">Retrieval Methods</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>RAG এর concept AI দিয়ে বোঝো:</strong><span class="ai-prompt">"RAG (Retrieval-Augmented Generation) কী, কেন normal LLM এর চেয়ে ভালো, এবং এটা কীভাবে step by step কাজ করে? Simple diagram এর মতো করে বাংলায় বোঝাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💻</span><div class="ai-step-text"><strong>RAG code AI দিয়ে বানাও:</strong><span class="ai-prompt">"Python দিয়ে simple RAG system বানাও — ChromaDB vector store, HuggingFace embeddings (free), Groq LLM (free) — একটা PDF file কে question করা যাবে — complete code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔍</span><div class="ai-step-text"><strong>Chunking strategy বুঝতে:</strong><span class="ai-prompt">"Document chunking এ কোন strategy কোন case এ ভালো? Fixed size vs semantic chunking — examples দিয়ে বোঝাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">RAG Learning Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=T-D1OfcDW1M" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">RAG Explained Simply</span><span class="r-sub">IBM Technology — visual explanation</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.deeplearning.ai/short-courses/building-and-evaluating-advanced-rag/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Building & Evaluating Advanced RAG</span><span class="r-sub">DeepLearning.AI — hands-on, ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=sVcwVQRHIc8" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Build RAG from Scratch with Python</span><span class="r-sub">pixegami — ChromaDB + Ollama</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.trychroma.com" class="resource-item" target="_blank"><span class="r-icon">🗄</span><div class="r-info"><span class="r-title">ChromaDB — Free Local Vector Store</span><span class="r-sub"><code>pip install chromadb</code> — locally free</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 5</div>
+      <div class="project-title">PDF Question Answering System</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI কে বলো: <em>"ChromaDB + Groq দিয়ে PDF QA system বানাও — complete working code দাও"</em></div>
+        <div class="step"><span class="step-num">2</span>যেকোনো PDF দিয়ে test করো (textbook, CV, etc.)</div>
+        <div class="step"><span class="step-num">3</span>Streamlit UI add করো (AI দিয়ে code লেখো)</div>
+        <div class="step"><span class="step-num">4</span>HuggingFace Spaces এ deploy করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C6 -->
+<div class="class-card" id="c6">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 6</span>
+    <div class="class-info">
+      <div class="class-title">Vector Databases (Practical Use)</div>
+      <div class="class-topics"><span class="topic-tag">Vector DB Concepts</span><span class="topic-tag">Similarity Search</span><span class="topic-tag">ChromaDB</span><span class="topic-tag">FAISS</span><span class="topic-tag">Business Apps</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>Vector DB concept বোঝো:</strong><span class="ai-prompt">"Vector database কী? Normal database এর সাথে পার্থক্য কী? Similarity search কীভাবে কাজ করে? একটা movie recommendation এর example দিয়ে বাংলায় বুঝিয়ে দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💻</span><div class="ai-step-text"><strong>Semantic search AI দিয়ে বানাও:</strong><span class="ai-prompt">"ChromaDB দিয়ে semantic movie search engine বানাও Python এ — movie description store করব, query দিলে similar movies বের হবে — free HuggingFace embeddings use করো"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Vector DB Tools & Learning</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=klTvEwg3oJ4" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Vector Databases Explained</span><span class="r-sub">Fireship — 5 min, very clear</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=3yPBVii7Ct0" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">ChromaDB Complete Tutorial</span><span class="r-sub">Sam Witteveen — store, query, filter</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://docs.trychroma.com/getting-started" class="resource-item" target="_blank"><span class="r-icon">🗄</span><div class="r-info"><span class="r-title">ChromaDB Official Docs</span><span class="r-sub">5 মিনিটে শুরু করো</span></div><span class="r-badge badge-read">Read</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 6</div>
+      <div class="project-title">Bangla Movie Semantic Search Engine</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>৫০টা movie description collect করো (AI দিয়ে generate করতে পারো)</div>
+        <div class="step"><span class="step-num">2</span>ChromaDB তে store করো</div>
+        <div class="step"><span class="step-num">3</span>"Romantic comedy in Dhaka" লিখলে similar movies বের হবে</div>
+        <div class="step"><span class="step-num">4</span>Streamlit UI বানাও, HuggingFace Spaces এ deploy করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C7 -->
+<div class="class-card" id="c7">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 7</span>
+    <div class="class-info">
+      <div class="class-title">Vision & Multimodal AI (Local)</div>
+      <div class="class-topics"><span class="topic-tag">Image Processing</span><span class="topic-tag">PDF Understanding</span><span class="topic-tag">OCR Systems</span><span class="topic-tag">Vision LLMs</span><span class="topic-tag">Multimodal Flow</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">👁</span><div class="ai-step-text"><strong>Vision AI code AI দিয়ে লেখো:</strong><span class="ai-prompt">"Ollama এর LLaVA model দিয়ে Python script বানাও যেটা একটা image নেবে এবং বাংলায় describe করবে — complete code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">📄</span><div class="ai-step-text"><strong>OCR setup করতে:</strong><span class="ai-prompt">"Tesseract OCR Python দিয়ে Bangla + English text extract করার complete setup guide দাও — install থেকে code পর্যন্ত"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Vision AI Tools</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=_2J6DpbJWgc" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Vision LLMs with Ollama (LLaVA)</span><span class="r-sub">Local image understanding — free!</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=ADV-AjAXHdc" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">OCR with Tesseract Python</span><span class="r-sub">image থেকে text extract</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=oXlwWbU8l2o" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">OpenCV Python Full Course</span><span class="r-sub">freeCodeCamp — 3 hours image basics</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 7</div>
+      <div class="project-title">AI Image + Text Analyzer</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span><code>ollama pull llava</code> করো</div>
+        <div class="step"><span class="step-num">2</span>AI দিয়ে code লেখো: image upload → LLaVA describe করবে</div>
+        <div class="step"><span class="step-num">3</span>Tesseract দিয়ে image থেকে text extract করো</div>
+        <div class="step"><span class="step-num">4</span>Combine: image বোঝো + text extract + summary দাও</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C8 -->
+<div class="class-card" id="c8">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 8</span>
+    <div class="class-info">
+      <div class="class-title">Generative AI Chatbot Architecture</div>
+      <div class="class-topics"><span class="topic-tag">Chatbot Design</span><span class="topic-tag">Context & Memory</span><span class="topic-tag">Tool Integration</span><span class="topic-tag">Streamlit UI</span><span class="topic-tag">Deploy</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>Full chatbot AI দিয়ে বানাও:</strong><span class="ai-prompt">"Groq API + Streamlit দিয়ে একটা full chatbot app বানাও — chat history থাকবে (memory), system prompt customize করা যাবে, সুন্দর UI হবে — complete code দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🚀</span><div class="ai-step-text"><strong>HuggingFace Deploy করতে:</strong><span class="ai-prompt">"আমার Streamlit chatbot app কে HuggingFace Spaces এ deploy করতে কী কী steps করতে হবে? requirements.txt কী হবে?"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Chatbot Building Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Building Systems with ChatGPT API</span><span class="r-sub">DeepLearning.AI — multi-step chatbot, ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=sogNluduBQQ" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Build AI Chat App with Streamlit</span><span class="r-sub">Python only, no HTML needed</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://streamlit.io" class="resource-item" target="_blank"><span class="r-icon">🎈</span><div class="r-info"><span class="r-title">Streamlit — Free Python Web UI</span><span class="r-sub">AI apps এর fastest way to build UI</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://huggingface.co/spaces" class="resource-item" target="_blank"><span class="r-icon">🤗</span><div class="r-info"><span class="r-title">HuggingFace Spaces — Free Deploy</span><span class="r-sub">Streamlit apps ফ্রিতে host করো, public URL</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 MAJOR PROJECT 1 — Class 8</div>
+      <div class="project-title">Full AI Chatbot — Live on the Internet!</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে Groq + Streamlit chatbot code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Memory system add করো (chat history)</div>
+        <div class="step"><span class="step-num">3</span>HuggingFace Spaces এ deploy করো — public URL পাবে!</div>
+        <div class="step"><span class="step-num">4</span>Portfolio এ link add করো — এটাই প্রথম live AI project!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C9 -->
+<div class="class-card" id="c9">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 9</span>
+    <div class="class-info">
+      <div class="class-title">AI Agents & Agentic Workflows</div>
+      <div class="class-topics"><span class="topic-tag">Agent Fundamentals</span><span class="topic-tag">Planning & Reasoning</span><span class="topic-tag">Tool Usage</span><span class="topic-tag">CrewAI</span><span class="topic-tag">Multi-Agent</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🤖</span><div class="ai-step-text"><strong>AI Agent concept বোঝো:</strong><span class="ai-prompt">"AI Agent কী? Normal AI chatbot এর সাথে পার্থক্য কী? একটা AI agent কীভাবে নিজে plan করে, tools use করে, goal achieve করে — real example দিয়ে বাংলায় বোঝাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🛠</span><div class="ai-step-text"><strong>CrewAI দিয়ে agent বানাও:</strong><span class="ai-prompt">"CrewAI দিয়ে একটা Research + Writer agent system বানাও — user topic দেবে, Researcher agent research করবে, Writer agent report লিখবে — Groq free API use করবে — complete code দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">AI Agents Learning</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">AI Agents in LangGraph (Free)</span><span class="r-sub">DeepLearning.AI — BEST agents course</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=sal78ACtGTc" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Build AI Agent from Scratch</span><span class="r-sub">Sam Witteveen — no framework needed</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://www.youtube.com/watch?v=tnejrUpVilQ" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">CrewAI Multi-Agent Tutorial</span><span class="r-sub">Multiple AI agents working together</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://docs.crewai.com" class="resource-item" target="_blank"><span class="r-icon">🤝</span><div class="r-info"><span class="r-title">CrewAI — Free Framework</span><span class="r-sub">pip install crewai — Groq সাথে কাজ করে</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 9</div>
+      <div class="project-title">AI Research Agent System</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে CrewAI code বানাও (Researcher + Writer agents)</div>
+        <div class="step"><span class="step-num">2</span>Input: "Write about AI in Bangladesh education"</div>
+        <div class="step"><span class="step-num">3</span>Output: complete markdown report</div>
+        <div class="step"><span class="step-num">4</span>Streamlit UI বানাও, deploy করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C10 -->
+<div class="class-card" id="c10">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 10</span>
+    <div class="class-info">
+      <div class="class-title">Advanced Agentic Workflows (LangGraph)</div>
+      <div class="class-topics"><span class="topic-tag">LangGraph</span><span class="topic-tag">ReAct Pattern</span><span class="topic-tag">State Management</span><span class="topic-tag">Complex Workflows</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>LangGraph বোঝো:</strong><span class="ai-prompt">"LangGraph কী এবং CrewAI এর সাথে পার্থক্য কী? কোনটা কোন case এ use করব? Simple example দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💻</span><div class="ai-step-text"><strong>Code reviewer agent বানাও:</strong><span class="ai-prompt">"LangGraph দিয়ে code review agent বানাও — user Python code paste করবে, agent bugs খুঁজবে, fix suggest করবে, tests লিখবে — Groq use করবে"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">LangGraph Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=9BPCV5TYPmg" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">LangGraph Tutorial</span><span class="r-sub">Nodes, edges, state — full walkthrough</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://langchain-ai.github.io/langgraph/tutorials/introduction/" class="resource-item" target="_blank"><span class="r-icon">📖</span><div class="r-info"><span class="r-title">LangGraph Official Tutorial</span><span class="r-sub">Step by step, free</span></div><span class="r-badge badge-read">Read</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 10</div>
+      <div class="project-title">AI Code Review Agent</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে LangGraph code reviewer agent বানাও</div>
+        <div class="step"><span class="step-num">2</span>নিজের Class 5-6 এর code paste করে test করো</div>
+        <div class="step"><span class="step-num">3</span>Agent এর suggestions দেখে code improve করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C11 -->
+<div class="class-card" id="c11">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 11</span>
+    <div class="class-info">
+      <div class="class-title">Cloud & Production Deployment</div>
+      <div class="class-topics"><span class="topic-tag">Free Platforms</span><span class="topic-tag">HuggingFace Spaces</span><span class="topic-tag">Railway/Render</span><span class="topic-tag">Production Best Practices</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🚀</span><div class="ai-step-text"><strong>Deploy করতে AI কে বলো:</strong><span class="ai-prompt">"আমার Streamlit AI app কে HuggingFace Spaces এ deploy করতে কী কী করতে হবে? requirements.txt, secrets/API keys কীভাবে handle করব? Step by step বলো"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔒</span><div class="ai-step-text"><strong>Production checklist:</strong><span class="ai-prompt">"আমি AI app production এ deploy করব — error handling, logging, API key security, rate limiting — কী কী করতে হবে? Checklist দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Free Deploy Platforms</div>
+      <div class="resource-grid">
+        <a href="https://huggingface.co/spaces" class="resource-item" target="_blank"><span class="r-icon">🤗</span><div class="r-info"><span class="r-title">HuggingFace Spaces — Best for AI Apps</span><span class="r-sub">Streamlit ফ্রিতে host, public URL, GPU option</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://railway.app" class="resource-item" target="_blank"><span class="r-icon">🚂</span><div class="r-info"><span class="r-title">Railway — Full Stack Free Tier</span><span class="r-sub">API + Database একসাথে deploy</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=3bSdgM2Ty_s" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Deploy AI App to HuggingFace Spaces</span><span class="r-sub">Step by step tutorial</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 11</div>
+      <div class="project-title">Class 8 Chatbot → Production Ready Deploy</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>Error handling add করো (AI দিয়ে)</div>
+        <div class="step"><span class="step-num">2</span>API key properly secure করো</div>
+        <div class="step"><span class="step-num">3</span>HuggingFace Spaces এ deploy করো</div>
+        <div class="step"><span class="step-num">4</span>Link share করো, friends দিয়ে test করাও</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C12 -->
+<div class="class-card" id="c12">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s1">CLASS 12</span>
+    <div class="class-info">
+      <div class="class-title">Capstone — Semester 1 Final Project</div>
+      <div class="class-topics"><span class="topic-tag">Problem Selection</span><span class="topic-tag">System Design</span><span class="topic-tag">MVP Build</span><span class="topic-tag">Deploy</span><span class="topic-tag">Portfolio</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💡</span><div class="ai-step-text"><strong>Project idea AI দিয়ে বাছো:</strong><span class="ai-prompt">"আমি Semester 1 এ RAG, Vector DB, AI Agents, Chatbot শিখেছি — এই সব ব্যবহার করে Bangladesh এর জন্য একটা useful AI project idea দাও যেটা দিয়ে freelancing বা job পাব"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🏗</span><div class="ai-step-text"><strong>System design AI দিয়ে করো:</strong><span class="ai-prompt">"আমার [project name] project এর system architecture design করো — কোন components লাগবে, data flow কেমন হবে, কোন tools use করব, diagram describe করো"</span></div></div>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🏆 CAPSTONE — Semester 1</div>
+      <div class="project-title">RAG + Agent + Chat UI — Full AI Product</div>
+      <div class="project-desc">Semester 1 এর সব শেখা একটা complete product এ লাগাও।</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>Idea: যেমন "CV Analyzer AI" — CV upload করলে job suggestions দেবে</div>
+        <div class="step"><span class="step-num">2</span>RAG: CV document store করো (ChromaDB)</div>
+        <div class="step"><span class="step-num">3</span>Agent: analyze করবে + suggestions দেবে</div>
+        <div class="step"><span class="step-num">4</span>Streamlit UI + HuggingFace deploy</div>
+        <div class="step"><span class="step-num">5</span>GitHub + Portfolio এ add করো!</div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>🎉 Semester 1 শেষ!</strong> তুমি এখন জানো: Local LLMs, RAG, Vector DB, AI Agents, Production Deploy। Semester 2 তে deep technical: Fine-tuning, Vision AI, Audio AI, MLOps শিখবে।</div>
+  </div>
+</div>
+
+<div class="part-divider"><div class="part-line"></div><div class="part-label s2">◆ SEMESTER 2 — Class 13 to 24</div><div class="part-line"></div></div>
+
+<!-- C13 -->
+<div class="class-card sem2" id="c13">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 13</span>
+    <div class="class-info">
+      <div class="class-title">Text AI Environment & LLM Fine-Tuning Setup</div>
+      <div class="class-topics"><span class="topic-tag">CUDA & GPU</span><span class="topic-tag">PyTorch</span><span class="topic-tag">Transformers</span><span class="topic-tag">PEFT/LoRA</span><span class="topic-tag">Google Colab</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>PyTorch basics AI দিয়ে বোঝো:</strong><span class="ai-prompt">"PyTorch এ Tensor, Dataset, DataLoader, Model, Training Loop — এই concepts একটা simple image classifier example দিয়ে বাংলায় বুঝিয়ে দাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💻</span><div class="ai-step-text"><strong>Colab notebook AI দিয়ে লেখো:</strong><span class="ai-prompt">"Google Colab এ PyTorch দিয়ে MNIST digit classifier বানানোর complete notebook code লেখো — সব step explain করা থাকবে comments এ"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>Free GPU shortcut:</strong> Google Colab (colab.google.com) — T4 GPU free, Kaggle — 30 hours/week free GPU</div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">PyTorch + Transformers</div>
+      <div class="resource-grid">
+        <a href="https://colab.research.google.com" class="resource-item" target="_blank"><span class="r-icon">💻</span><div class="r-info"><span class="r-title">Google Colab — Free T4 GPU</span><span class="r-sub">নিজের computer এ GPU না থাকলেও চলবে!</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=EMXfZB8FVUA" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">PyTorch for Deep Learning — Full Course</span><span class="r-sub">freeCodeCamp — complete</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://huggingface.co/learn/nlp-course/chapter1/1" class="resource-item" target="_blank"><span class="r-icon">🤗</span><div class="r-info"><span class="r-title">HuggingFace NLP Course — Free</span><span class="r-sub">Transformers, BERT — complete free course</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.kaggle.com/code" class="resource-item" target="_blank"><span class="r-icon">🏆</span><div class="r-info"><span class="r-title">Kaggle Notebooks — Free GPU</span><span class="r-sub">30 hours/week free GPU, Colab alternative</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 13</div>
+      <div class="project-title">First Neural Network (Google Colab)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে MNIST classifier Colab notebook বানাও</div>
+        <div class="step"><span class="step-num">2</span>Colab এ run করো (free GPU on করো)</div>
+        <div class="step"><span class="step-num">3</span>Accuracy দেখো, epochs change করে improve করো</div>
+        <div class="step"><span class="step-num">4</span>Notebook GitHub এ save করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C14 -->
+<div class="class-card sem2" id="c14">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 14</span>
+    <div class="class-info">
+      <div class="class-title">LLM Fine-Tuning Techniques (LoRA/QLoRA)</div>
+      <div class="class-topics"><span class="topic-tag">LoRA</span><span class="topic-tag">QLoRA</span><span class="topic-tag">Dataset Preparation</span><span class="topic-tag">Training</span><span class="topic-tag">Evaluation</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>Fine-tuning বোঝো:</strong><span class="ai-prompt">"LLM Fine-tuning কী? Full fine-tuning, LoRA, QLoRA এর মধ্যে পার্থক্য কী? আমার 8GB RAM laptop এ কোনটা possible? বাংলায় বোঝাও"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">📊</span><div class="ai-step-text"><strong>Dataset AI দিয়ে বানাও:</strong><span class="ai-prompt">"Bangla instruction-following dataset এর ১০টা example বানাও JSON format এ — LLM fine-tuning এর জন্য — instruction, input, output format এ"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💻</span><div class="ai-step-text"><strong>Fine-tuning code AI দিয়ে বানাও:</strong><span class="ai-prompt">"Kaggle Notebook এ QLoRA দিয়ে small LLM (Llama 3.2 1B) fine-tune করার complete code দাও — free GPU use করবে"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Fine-Tuning Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/finetuning-large-language-models/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Fine-Tuning LLMs Course</span><span class="r-sub">DeepLearning.AI — best course, ফ্রি</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=eC6Hd1hFvos" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">QLoRA Fine-Tuning — Colab Notebook</span><span class="r-sub">Maxime Labonne — notebook included</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://huggingface.co/datasets" class="resource-item" target="_blank"><span class="r-icon">🤗</span><div class="r-info"><span class="r-title">HuggingFace Datasets — Free</span><span class="r-sub">হাজারো free dataset, Bangla ও আছে</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 14</div>
+      <div class="project-title">Bangla Customer Service LLM Fine-Tune</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে ১০০+ Bangla Q&A dataset generate করো</div>
+        <div class="step"><span class="step-num">2</span>Kaggle Notebook এ AI এর QLoRA code দিয়ে fine-tune করো</div>
+        <div class="step"><span class="step-num">3</span>Before vs After compare করো</div>
+        <div class="step"><span class="step-num">4</span>Model HuggingFace Hub এ upload করো (free)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C15 -->
+<div class="class-card sem2" id="c15">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 15</span>
+    <div class="class-info">
+      <div class="class-title">Vision AI Environment & YOLO Setup</div>
+      <div class="class-topics"><span class="topic-tag">OpenCV</span><span class="topic-tag">YOLO</span><span class="topic-tag">Vision Transformers</span><span class="topic-tag">Dataset Management</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💬</span><div class="ai-step-text"><strong>YOLO setup করতে:</strong><span class="ai-prompt">"YOLO দিয়ে webcam থেকে real-time object detection করার Python code দাও — ultralytics library use করবে, simple এবং commented"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🎯</span><div class="ai-step-text"><strong>Custom YOLO training:</strong><span class="ai-prompt">"YOLO দিয়ে custom object (যেমন Bangladeshi food items) detect করতে কী কী করতে হবে? Data collection থেকে training পর্যন্ত guide দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Vision AI Tools</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=WgPbbWmnXJ8" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">YOLO Object Detection Tutorial</span><span class="r-sub">Nicholas Renotte — full project</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://docs.ultralytics.com/quickstart/" class="resource-item" target="_blank"><span class="r-icon">🎯</span><div class="r-info"><span class="r-title">Ultralytics YOLO Quickstart</span><span class="r-sub">pip install, free, simple</span></div><span class="r-badge badge-read">Read</span></a>
+        <a href="https://huggingface.co/models?pipeline_tag=image-classification" class="resource-item" target="_blank"><span class="r-icon">🤗</span><div class="r-info"><span class="r-title">HuggingFace Vision Models — Free</span><span class="r-sub">ViT, CLIP, BLIP — free to use</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 15</div>
+      <div class="project-title">Real-Time Object Detector (Webcam)</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে YOLO webcam detection code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Webcam থেকে live detect করো</div>
+        <div class="step"><span class="step-num">3</span>Detected objects count করো, screenshot save করো</div>
+        <div class="step"><span class="step-num">4</span>Streamlit app বানাও যেখানে image upload করা যাবে</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C16 -->
+<div class="class-card sem2" id="c16">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 16</span>
+    <div class="class-info">
+      <div class="class-title">Vision AI Core Applications</div>
+      <div class="class-topics"><span class="topic-tag">Image Segmentation</span><span class="topic-tag">Image Generation</span><span class="topic-tag">Background Removal</span><span class="topic-tag">Real-World Use Cases</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🎨</span><div class="ai-step-text"><strong>Image generation code:</strong><span class="ai-prompt">"HuggingFace diffusers library দিয়ে free image generation করার Python code দাও — Stable Diffusion use করবে, text prompt থেকে image বানাবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">✂️</span><div class="ai-step-text"><strong>Background remove:</strong><span class="ai-prompt">"rembg library দিয়ে Python এ background remove করার code দাও — input image নেবে, background remove করবে, save করবে"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Image Generation + Editing</div>
+      <div class="resource-grid">
+        <a href="https://huggingface.co/spaces/stabilityai/stable-diffusion" class="resource-item" target="_blank"><span class="r-icon">🎨</span><div class="r-info"><span class="r-title">Stable Diffusion — HuggingFace Free</span><span class="r-sub">Browser এই চালাও, install লাগবে না</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=K12h_APZQ1U" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Image Segmentation with SAM (Meta)</span><span class="r-sub">Segment Anything Model — free</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 16</div>
+      <div class="project-title">AI Photo Editor — Background Remove + Generate</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে rembg background remove code বানাও</div>
+        <div class="step"><span class="step-num">2</span>User নতুন background describe করবে (text)</div>
+        <div class="step"><span class="step-num">3</span>Stable Diffusion দিয়ে background generate করো</div>
+        <div class="step"><span class="step-num">4</span>Streamlit app বানাও, deploy করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C17 -->
+<div class="class-card sem2" id="c17">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 17</span>
+    <div class="class-info">
+      <div class="class-title">Audio AI — Speech-to-Text Setup</div>
+      <div class="class-topics"><span class="topic-tag">Whisper Models</span><span class="topic-tag">Bangla STT</span><span class="topic-tag">Audio Pipeline</span><span class="topic-tag">TTS Libraries</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🎤</span><div class="ai-step-text"><strong>Whisper setup করো:</strong><span class="ai-prompt">"OpenAI Whisper দিয়ে Python এ Bangla audio transcribe করার complete code দাও — microphone থেকে record করবে এবং text করবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔊</span><div class="ai-step-text"><strong>TTS code:</strong><span class="ai-prompt">"Python এ free TTS (Text-to-Speech) করার code দাও — Bangla text কে natural voice এ convert করবে — gTTS বা pyttsx3 use করো"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Audio AI Tools</div>
+      <div class="resource-grid">
+        <a href="https://github.com/openai/whisper" class="resource-item" target="_blank"><span class="r-icon">🎤</span><div class="r-info"><span class="r-title">OpenAI Whisper — Free STT</span><span class="r-sub">pip install openai-whisper — Bangla support</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.youtube.com/watch?v=ABFqbY_rmEk" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Whisper Tutorial — Complete Guide</span><span class="r-sub">James Briggs — all options</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://github.com/suno-ai/bark" class="resource-item" target="_blank"><span class="r-icon">🔊</span><div class="r-info"><span class="r-title">Bark — Free Natural TTS</span><span class="r-sub">Multiple languages, natural voice</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 17</div>
+      <div class="project-title">Bangla Voice Note Transcriber + Summarizer</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে Whisper transcription code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Bangla audio record করো, transcribe করো</div>
+        <div class="step"><span class="step-num">3</span>Groq দিয়ে transcription summarize করো</div>
+        <div class="step"><span class="step-num">4</span>Streamlit app: upload audio → text → summary</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C18 -->
+<div class="class-card sem2" id="c18">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 18</span>
+    <div class="class-info">
+      <div class="class-title">Audio AI Applications</div>
+      <div class="class-topics"><span class="topic-tag">Voice Cloning</span><span class="topic-tag">Audio Quality</span><span class="topic-tag">Podcast Generator</span><span class="topic-tag">Business Apps</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🎙</span><div class="ai-step-text"><strong>Podcast generator AI দিয়ে বানাও:</strong><span class="ai-prompt">"Python দিয়ে AI podcast generator বানাও — user topic দেবে, Groq দিয়ে script বানাবে, gTTS দিয়ে voice করবে, audio file save করবে — complete code"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Voice Cloning Tools</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=5WS6zwn-EHc" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">Voice Cloning with OpenVoice (Free)</span><span class="r-sub">Local, open source</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://github.com/myshell-ai/OpenVoice" class="resource-item" target="_blank"><span class="r-icon">🎙</span><div class="r-info"><span class="r-title">OpenVoice — Free Voice Cloning</span><span class="r-sub">Open source, local run</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 18</div>
+      <div class="project-title">AI Bangla Podcast Generator</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে podcast generator code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Topic: "AI এর ভবিষ্যৎ বাংলাদেশে"</div>
+        <div class="step"><span class="step-num">3</span>Script generate করো, voice করো, MP3 save করো</div>
+        <div class="step"><span class="step-num">4</span>Streamlit app দিয়ে user friendly করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C19 -->
+<div class="class-card sem2" id="c19">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 19</span>
+    <div class="class-info">
+      <div class="class-title">Translation AI (Multilingual NLP)</div>
+      <div class="class-topics"><span class="topic-tag">Multilingual Models</span><span class="topic-tag">Language Detection</span><span class="topic-tag">NLP Pipelines</span><span class="topic-tag">Bangla NLP</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🌍</span><div class="ai-step-text"><strong>Translation app AI দিয়ে বানাও:</strong><span class="ai-prompt">"Python দিয়ে Bangla-English translator app বানাও — HuggingFace Helsinki-NLP model use করবে (free), language auto-detect করবে, Streamlit UI থাকবে"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🤖</span><div class="ai-step-text"><strong>LLM দিয়ে translation (alternative):</strong><span class="ai-prompt">"Groq API দিয়ে translation করার code দাও — context-aware translation হবে, formal/informal বলে দেওয়া যাবে"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Translation AI Resources</div>
+      <div class="resource-grid">
+        <a href="https://huggingface.co/Helsinki-NLP" class="resource-item" target="_blank"><span class="r-icon">🌍</span><div class="r-info"><span class="r-title">Helsinki-NLP Translation Models</span><span class="r-sub">Bangla সহ ১০০০+ language pair, free</span></div><span class="r-badge badge-free">Free</span></a>
+        <a href="https://www.youtube.com/watch?v=8rXD5-xhemo" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">HuggingFace Pipeline Tutorial</span><span class="r-sub">Translation, NLP tasks</span></div><span class="r-badge badge-yt">YouTube</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 19</div>
+      <div class="project-title">Bangla ↔ English Smart Translator</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে translator app code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Language auto-detect add করো</div>
+        <div class="step"><span class="step-num">3</span>Formal/informal option add করো</div>
+        <div class="step"><span class="step-num">4</span>HuggingFace Spaces এ deploy করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C20 -->
+<div class="class-card sem2" id="c20">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 20</span>
+    <div class="class-info">
+      <div class="class-title">Real-Time Translation Systems</div>
+      <div class="class-topics"><span class="topic-tag">Streaming APIs</span><span class="topic-tag">Real-Time Flow</span><span class="topic-tag">Latency Optimization</span><span class="topic-tag">Voice Translation</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🎤</span><div class="ai-step-text"><strong>Voice translator AI দিয়ে বানাও:</strong><span class="ai-prompt">"Python দিয়ে voice translator বানাও — microphone থেকে Bangla নেবে, Whisper দিয়ে text করবে, Helsinki-NLP দিয়ে translate করবে, gTTS দিয়ে English voice দেবে — complete pipeline"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">⚡</span><div class="ai-step-text"><strong>Streaming response add করো:</strong><span class="ai-prompt">"Groq API এ streaming response কীভাবে করব? Python দিয়ে code দেখাও — ChatGPT এর মতো token by token output হবে"</span></div></div>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 20</div>
+      <div class="project-title">Bangla → English Real-Time Voice Translator</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে full voice translation pipeline code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Bangla বলো → English text দেখাও → English voice শোনাও</div>
+        <div class="step"><span class="step-num">3</span>Streamlit UI বানাও</div>
+        <div class="step"><span class="step-num">4</span>Portfolio এ add করো — এটা impressive project!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C21 -->
+<div class="class-card sem2" id="c21">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 21</span>
+    <div class="class-info">
+      <div class="class-title">Multimodal AI Systems</div>
+      <div class="class-topics"><span class="topic-tag">Text + Vision</span><span class="topic-tag">Vision + Audio</span><span class="topic-tag">Text + Audio</span><span class="topic-tag">System Architecture</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🤖</span><div class="ai-step-text"><strong>Multimodal system design:</strong><span class="ai-prompt">"একটা multimodal AI customer support system design করো — user text লিখতে পারবে বা image upload করতে পারবে বা voice দিতে পারবে — system architecture এবং Python code দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Multimodal AI Course</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/building-multimodal-search-and-rag/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Multimodal Search & RAG (Free)</span><span class="r-sub">DeepLearning.AI — text + image + audio</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 MAJOR PROJECT 2 — Class 21</div>
+      <div class="project-title">Multimodal AI Assistant</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>Text input → Groq দিয়ে response</div>
+        <div class="step"><span class="step-num">2</span>Image input → LLaVA দিয়ে describe → Groq দিয়ে help</div>
+        <div class="step"><span class="step-num">3</span>Voice input → Whisper → Text → Groq → TTS response</div>
+        <div class="step"><span class="step-num">4</span>Streamlit UI, HuggingFace deploy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C22 -->
+<div class="class-card sem2" id="c22">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 22</span>
+    <div class="class-info">
+      <div class="class-title">Enterprise MLOps</div>
+      <div class="class-topics"><span class="topic-tag">MLflow</span><span class="topic-tag">Model Versioning</span><span class="topic-tag">Monitoring</span><span class="topic-tag">Training Pipelines</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">📊</span><div class="ai-step-text"><strong>MLflow setup করতে:</strong><span class="ai-prompt">"MLflow দিয়ে AI experiment tracking করার complete guide দাও — install, setup, model log করা, compare করা — Python code সহ"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🔍</span><div class="ai-step-text"><strong>Production monitoring:</strong><span class="ai-prompt">"AI app এর production monitoring এর জন্য কী কী করতে হবে? Response time, error rate, cost — free tools দিয়ে কীভাবে track করব?"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">MLOps Tools</div>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=859OxXrt_TI" class="resource-item" target="_blank"><span class="r-icon">▶</span><div class="r-info"><span class="r-title">MLflow Tutorial — Track Experiments</span><span class="r-sub">Log metrics, compare models</span></div><span class="r-badge badge-yt">YouTube</span></a>
+        <a href="https://mlflow.org/docs/latest/quickstart.html" class="resource-item" target="_blank"><span class="r-icon">📊</span><div class="r-info"><span class="r-title">MLflow Quickstart — Free</span><span class="r-sub">pip install mlflow — সম্পূর্ণ ফ্রি</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://wandb.ai" class="resource-item" target="_blank"><span class="r-icon">📈</span><div class="r-info"><span class="r-title">Weights & Biases — Free for Individuals</span><span class="r-sub">Training curves, model comparison</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 22</div>
+      <div class="project-title">AI Experiment Tracker Setup</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে MLflow integration code বানাও</div>
+        <div class="step"><span class="step-num">2</span>Class 13 এর model training MLflow দিয়ে log করো</div>
+        <div class="step"><span class="step-num">3</span>Different parameters test করো, best select করো</div>
+        <div class="step"><span class="step-num">4</span>MLflow UI তে results দেখো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C23 -->
+<div class="class-card sem2" id="c23">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 23</span>
+    <div class="class-info">
+      <div class="class-title">Enterprise AI Architecture & Security</div>
+      <div class="class-topics"><span class="topic-tag">Security Practices</span><span class="topic-tag">Scalability</span><span class="topic-tag">Cost Optimization</span><span class="topic-tag">Prompt Injection Defense</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">🔒</span><div class="ai-step-text"><strong>Security review করতে AI কে বলো:</strong><span class="ai-prompt">"আমার এই AI app এর security vulnerabilities কী কী হতে পারে? Prompt injection, API key exposure, rate limiting — সব check করো এবং fix দাও: [app description]"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">💰</span><div class="ai-step-text"><strong>Cost optimize করতে:</strong><span class="ai-prompt">"AI API cost কমানোর জন্য কী কী করা যায়? Caching, prompt compression, model selection — practical tips দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">AI Security Resources</div>
+      <div class="resource-grid">
+        <a href="https://www.deeplearning.ai/short-courses/red-teaming-llm-applications/" class="resource-item" target="_blank"><span class="r-icon">🎓</span><div class="r-info"><span class="r-title">Red Teaming LLM Applications (Free)</span><span class="r-sub">AI security, prompt injection defense</span></div><span class="r-badge badge-free">Free</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🎯 Project — Class 23</div>
+      <div class="project-title">Secure AI API — Production Hardening</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে rate limiting code add করো</div>
+        <div class="step"><span class="step-num">2</span>Input sanitization + prompt injection defense</div>
+        <div class="step"><span class="step-num">3</span>API key properly secure করো</div>
+        <div class="step"><span class="step-num">4</span>Error logging system add করো</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C24 -->
+<div class="class-card sem2" id="c24">
+  <div class="class-header" onclick="toggle(this)">
+    <span class="class-num s2">CLASS 24</span>
+    <div class="class-info">
+      <div class="class-title">Enterprise Multimodal AI Platform — FINAL CAPSTONE</div>
+      <div class="class-topics"><span class="topic-tag">End-to-End Design</span><span class="topic-tag">All Modalities</span><span class="topic-tag">Production Deploy</span><span class="topic-tag">Portfolio Ready</span><span class="topic-tag">Career Launch</span></div>
+    </div><span class="toggle-icon">▼</span>
+  </div>
+  <div class="class-body">
+    <div class="ai-first">
+      <div class="ai-first-grid">
+        <div class="ai-step"><span class="ai-step-icon">💡</span><div class="ai-step-text"><strong>Final project idea AI দিয়ে বাছো:</strong><span class="ai-prompt">"আমি AI Engineering শেষ করলাম — Fine-tuning, RAG, Agents, Vision, Audio, Translation, MLOps সব জানি। এই সব use করে Bangladesh এর জন্য একটা impactful AI product idea দাও যেটা দিয়ে আমি job বা freelancing করতে পারব"</span></div></div>
+        <div class="ai-step"><span class="ai-step-icon">🚀</span><div class="ai-step-text"><strong>Career launch করতে:</strong><span class="ai-prompt">"আমি AI Engineer হিসেবে Bangladesh থেকে remote job বা freelancing শুরু করতে চাই। আমার GitHub এ ৮টা AI project আছে। কোন platforms এ apply করব, LinkedIn কীভাবে সাজাব, Fiverr গিগ কী দেব — complete guide দাও"</span></div></div>
+      </div>
+    </div>
+    <div class="topic-section">
+      <div class="topic-name">Career Launch Resources</div>
+      <div class="resource-grid">
+        <a href="https://github.com" class="resource-item" target="_blank"><span class="r-icon">🐙</span><div class="r-info"><span class="r-title">GitHub — Portfolio Host</span><span class="r-sub">সব code এখানে, README সুন্দর করো</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://huggingface.co/spaces" class="resource-item" target="_blank"><span class="r-icon">🤗</span><div class="r-info"><span class="r-title">HuggingFace Spaces — Live Demos</span><span class="r-sub">সব projects এখানে live রাখো</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.fiverr.com" class="resource-item" target="_blank"><span class="r-icon">💰</span><div class="r-info"><span class="r-title">Fiverr — AI Services Freelancing</span><span class="r-sub">Chatbot, RAG, AI App development gigs</span></div><span class="r-badge badge-tool">Tool</span></a>
+        <a href="https://www.upwork.com" class="resource-item" target="_blank"><span class="r-icon">💼</span><div class="r-info"><span class="r-title">Upwork — Higher-Paying AI Projects</span><span class="r-sub">Hourly rate jobs, enterprise clients</span></div><span class="r-badge badge-tool">Tool</span></a>
+      </div>
+    </div>
+    <div class="project-box">
+      <div class="project-label">🏆 FINAL CAPSTONE — Course 2 সম্পন্ন!</div>
+      <div class="project-title">তোমার Enterprise AI Platform</div>
+      <div class="project-desc">Semester 1 + 2 এর সব শেখা একটা complete product এ।</div>
+      <div class="project-steps">
+        <div class="step"><span class="step-num">1</span>AI দিয়ে problem + architecture decide করো</div>
+        <div class="step"><span class="step-num">2</span>RAG + Agent + Multimodal (text, image, voice)</div>
+        <div class="step"><span class="step-num">3</span>MLflow দিয়ে experiments track করো</div>
+        <div class="step"><span class="step-num">4</span>Security hardening করো</div>
+        <div class="step"><span class="step-num">5</span>Docker + HuggingFace Spaces deploy</div>
+        <div class="step"><span class="step-num">6</span>GitHub Portfolio + Fiverr Gig + LinkedIn update</div>
+      </div>
+    </div>
+    <div class="tip-box"><strong>🎉 তুমি এখন পুরোপুরি AI Engineer!</strong><br>
+    তোমার কাছে এখন আছে: Software Engineering + AI Engineering + Production Skills। Bangladesh থেকে remote job, freelancing — সব possible।<br><br>
+    <strong>Next steps:</strong> ১) GitHub portfolio সাজাও ২) Fiverr গিগ বানাও ৩) LinkedIn update করো ৪) AI communities তে join করো ৫) প্রথম client খোঁজো!</div>
+  </div>
+</div>
+
+</div>
+<script>
+function toggle(h){h.parentElement.classList.toggle('open')}
+document.getElementById('c1').classList.add('open');
+</script>
+</body>
+</html>
